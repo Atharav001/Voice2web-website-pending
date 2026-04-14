@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #111111;
+  --color-foreground: #ffffff;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* ── Lovable Exact Dark Palette ─────────────────────────── */
+  /* Base: charcoal near-black (Lovable uses ~#111 not navy)  */
+  --color-bg-base: #111111;
+  --color-bg-surface: #1c1c1c;
+  --color-bg-surface-2: #242424;
+  --color-bg-input: #1a1a1a;
+
+  /* Text */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a1a1aa;    /* zinc-400 — exactly what Lovable uses */
+  --color-text-muted: #52525b;        /* zinc-600 */
+
+  /* Lovable accent colours */
+  --color-accent-blue: #3d5af1;       /* Lovable's electric blue */
+  --color-accent-purple: #9b4dca;     /* Lovable's violet */
+  --color-accent-pink: #e0378a;       /* Lovable's magenta-pink */
+  --color-accent-green: #22c55e;
+
+  /* Borders — very subtle, Lovable uses almost-invisible lines */
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-mid: rgba(255, 255, 255, 0.10);
+
+  /* Animations */
+  --animate-gradient-shift: gradientShift 15s ease infinite;
+  --animate-pulse-slow: pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow-pulse: glowPulse 2.5s ease-in-out infinite;
+  --animate-fade-up: fadeSlideUp 0.6s ease forwards;
+  --animate-float: floatBob 6s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.08); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(61, 90, 241, 0.3), 0 0 60px rgba(61, 90, 241, 0.1); }
+  50%       { box-shadow: 0 0 40px rgba(61, 90, 241, 0.6), 0 0 80px rgba(61, 90, 241, 0.2); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #111111;
+  color: #ffffff;
+  font-family: var(--font-sans), 'Inter', Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Lovable-style Glass/Dark Panels ───────────────────── */
+/* Lovable's panels are solid dark, not heavily blurred glass */
+.glass-panel {
+  background: rgba(28, 28, 28, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-heavy {
+  background: rgba(22, 22, 22, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Lovable cards: solid charcoal, very subtle border */
+.glass-card {
+  background: #1c1c1c;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+}
+
+/* ─── Glow Effects ───────────────────────────────────────── */
+.glow-blue   { box-shadow: 0 0 20px rgba(61, 90, 241, 0.25), 0 0 60px rgba(61, 90, 241, 0.08); }
+.glow-purple { box-shadow: 0 0 20px rgba(155, 77, 202, 0.25), 0 0 60px rgba(155, 77, 202, 0.08); }
+.glow-pink   { box-shadow: 0 0 20px rgba(224, 55, 138, 0.3),  0 0 60px rgba(224, 55, 138, 0.10); }
+
+/* ─── Text Gradients ─────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Lovable uses a vivid blue→purple→pink gradient on key words */
+.text-gradient-brand {
+  background: linear-gradient(135deg, #3d5af1 0%, #a855f7 50%, #e0378a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #6682f8 0%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Lovable rainbow word effect (like "templates" gradient) */
+.text-gradient-rainbow {
+  background: linear-gradient(90deg, #f97316, #ec4899, #a855f7, #3d5af1, #06b6d4);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+
+/* ─── Section Layout ─────────────────────────────────────── */
+.scroll-section {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* ─── Noise Texture ──────────────────────────────────────── */
+.noise-overlay {
+  position: absolute;
+  inset: -100%;
+  width: 300%;
+  height: 300%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  mix-blend-mode: screen;
+}
+
+/* ─── Shimmer Text ───────────────────────────────────────── */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #a1a1aa 0%,
+    #ffffff 40%,
+    #a1a1aa 60%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ─── Lovable-style input / prompt bar ───────────────────── */
+.lovable-input {
+  background: #1a1a1a;
+  border: none;
+  border-radius: 14px;
+  color: #ffffff;
+  font-size: 1rem;
+  padding: 1rem 1.25rem;
+  outline: none;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.4);
+  transition: box-shadow 0.2s;
+}
+.lovable-input:focus {
+  box-shadow: 0 0 0 2px rgba(61, 90, 241, 0.4), 0 2px 24px rgba(0,0,0,0.4);
+}
+
+/* ─── Section Divider ────────────────────────────────────── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+}
